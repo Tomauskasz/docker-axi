@@ -16,7 +16,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "test:live": "DOCKER_AXI_LIVE_TESTS=1 node --test",
+    "test:live": "node scripts/test-live.js",
     "skill:check": "node bin/docker-axi.js skill generate --check"
   },
   "keywords": [

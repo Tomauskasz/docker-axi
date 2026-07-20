@@ -1,5 +1,4 @@
-#!/bin/sh
-':' //; exec node -- "$0" "$@"
+#!/usr/bin/env -S node --
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -491,7 +490,7 @@ function skillGenerate(parsed, context) {
   const output = path.resolve(context.cwd, parsed.flags.output ?? "SKILL.md");
   const content = skillContent();
   if (parsed.flags.check) {
-    const actual = fs.existsSync(output) ? fs.readFileSync(output, "utf8") : "";
+    const actual = fs.existsSync(output) ? fs.readFileSync(output, "utf8").replace(/\r\n?/g, "\n") : "";
     if (actual !== content) runtimeError("generated skill is stale or missing", [`Run \`docker-axi skill generate --output ${displayPath(output, context.cwd)}\``], 1);
     print("skill: up-to-date");
     return;
